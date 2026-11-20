@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import badge from '../assets/logo/badge.png';
+import LogoBadge from './LogoBadge.astro';
 import { NAV, SITE, telHref } from '../config/site';
 import { SERVICES } from '../data/services';
 import QuoteButton from './QuoteButton.astro';
@@ -17,8 +16,7 @@ const socials = [
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
       <a href="/" class="site-footer__logo" aria-label={`${SITE.name} home`}>
-        <Image src={badge} alt="" width={84} widths={[84, 168]} sizes="84px" />
-        <span>Lampson<br /><small>Lawn Service</small></span>
+        <LogoBadge width={200} />
       </a>
       <p>Lawn care, landscaping and snow removal{SITE.region ? ` in ${SITE.region}` : ''}. One local team for every season.</p>
       <QuoteButton size="sm" placement="footer" />
@@ -83,17 +81,6 @@ const socials = [
   .site-footer a { color: #e4f1da; text-decoration: none; }
   .site-footer a:hover { color: var(--lime-400); text-decoration: underline; }
   .site-footer__logo { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-  .site-footer__logo img { width: 84px; height: auto; }
-  .site-footer__logo span {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.5rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    line-height: 1;
-    color: #fff;
-  }
-  .site-footer__logo small { font-size: 0.8rem; letter-spacing: 0.16em; color: var(--lime-400); }
   .site-footer__brand p { max-width: 320px; }
   .site-footer__contact li { display: flex; gap: 10px; align-items: flex-start; }
   .site-footer__contact svg { flex: none; margin-top: 4px; color: var(--lime-400); }
