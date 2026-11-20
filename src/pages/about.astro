@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteButton from '../components/QuoteButton.astro';
+import CallButton from '../components/CallButton.astro';
+import LogoBadge from '../components/LogoBadge.astro';
+import CTABand from '../components/CTABand.astro';
+import Icon from '../components/Icon.astro';
+
+const values = [
+  { title: 'Show up', text: 'Scheduled means scheduled. If weather pushes us back, we let you know.' },
+  { title: 'Do it right', text: 'Clean lines, tidy beds and no clippings left on the driveway.' },
+  { title: 'Be straightforward', text: 'Clear quotes, honest recommendations and no surprise add-ons.' },
+];
+---
+<BaseLayout title="About Us" description="Get to know Lampson Lawn Service, a local lawn care, landscaping and snow removal company that takes pride in every yard.">
+  <PageHero
+    eyebrow="About us"
+    title="Local lawn care, done with pride"
+    lead="Lampson Lawn Service started with a simple idea: treat every customer’s yard like it’s our own."
+  >
+    <QuoteButton size="lg" placement="about-hero" />
+    <CallButton variant="light" size="lg" />
+  </PageHero>
+
+  <section class="section">
+    <div class="container story">
+      <div>
+        <p class="eyebrow">Our story</p>
+        <h2>Neighbors taking care of neighbors</h2>
+        <!-- TODO: replace with the owner's real story (how it started, years in business, what makes them different). -->
+        <p class="lead">
+          We’re a local, hands-on lawn care company. When you call Lampson, you’re working with people who care about how your
+          property looks, because it’s our name on the work.
+        </p>
+        <p>
+          What started as mowing a few yards has grown into full-service, year-round property care: mowing, fertilization,
+          aeration, cleanups, landscaping and snow removal. Our goal hasn’t changed. We want to be the one call you make for
+          anything outside your home.
+        </p>
+      </div>
+      <div class="story__art"><LogoBadge width={420} /></div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">How we work</p>
+        <h2>What you can count on</h2>
+      </div>
+      <ul class="values">
+        {values.map((v) => (
+          <li>
+            <span class="values__icon"><Icon name="check" size={26} /></span>
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  .story { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .story__art { display: grid; place-items: center; }
+  .values { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .values li { background: #fff; padding: 32px; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+  .values p { margin: 0; color: var(--ink-soft); }
+  .values__icon { display: inline-flex; color: var(--green-600); margin-bottom: 12px; }
+  @media (max-width: 860px) {
+    .story { grid-template-columns: 1fr; }
+    .story__art { max-width: 300px; margin-inline: auto; }
+    .values { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,13 @@
+---
+import { SITE, telHref } from '../config/site';
+import Icon from './Icon.astro';
+
+interface Props { variant?: 'outline' | 'light'; size?: 'sm' | 'md' | 'lg'; class?: string }
+const { variant = 'outline', size = 'md', class: cls } = Astro.props;
+---
+{SITE.phone && (
+  <a href={telHref(SITE.phone)} class:list={['btn', `btn--${variant}`, size !== 'md' && `btn--${size}`, cls]}>
+    <Icon name="phone" />
+    {SITE.phone}
+  </a>
+)}

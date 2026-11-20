@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import QuoteButton from '../../components/QuoteButton.astro';
+import CallButton from '../../components/CallButton.astro';
+import CTABand from '../../components/CTABand.astro';
+import { SERVICES } from '../../data/services';
+---
+<BaseLayout
+  title="Lawn Care & Property Services"
+  description="Lawn mowing, fertilization and weed control, aeration and overseeding, seasonal cleanups, landscaping and snow removal from Lampson Lawn Service."
+>
+  <PageHero
+    eyebrow="Our services"
+    title="Everything your yard needs, all in one place"
+    lead="Six core services that cover your property from the first spring cleanup to the last snowfall. Bundle what you need and we’ll build a plan around it."
+  >
+    <QuoteButton size="lg" placement="services-hero" />
+    <CallButton variant="light" size="lg" />
+  </PageHero>
+
+  <section class="section">
+    <div class="container grid">
+      {SERVICES.map((s) => <ServiceCard service={s} />)}
+    </div>
+  </section>
+
+  <CTABand title="Not sure what your lawn needs?" text="Send us a quick request with what you’re seeing. We’ll recommend the right services and give you a quote." />
+</BaseLayout>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px; }
+</style>

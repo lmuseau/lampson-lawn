@@ -1,0 +1,54 @@
+---
+import QuoteButton from './QuoteButton.astro';
+import CallButton from './CallButton.astro';
+
+interface Props { title?: string; text?: string }
+const {
+  title = 'Ready for a greener, cleaner yard?',
+  text = 'Tell us what you need and we’ll put together a quote for your property. It only takes a couple of minutes.',
+} = Astro.props;
+---
+<section class="cta-band" aria-labelledby="cta-band-title">
+  <div class="container cta-band__inner">
+    <div>
+      <h2 id="cta-band-title">{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="btn-row">
+      <QuoteButton size="lg" placement="cta-band" />
+      <CallButton variant="light" size="lg" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(56px, 8vw, 96px);
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgb(149 236 38 / 22%), transparent 55%),
+      linear-gradient(135deg, var(--green-900), var(--green-950));
+    color: #e8f5dc;
+  }
+  .cta-band::after {
+    content: '';
+    position: absolute;
+    right: -120px; bottom: -220px;
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(from 0deg, rgb(253 197 29 / 16%) 0 8deg, transparent 8deg 20deg);
+    pointer-events: none;
+  }
+  .cta-band__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .cta-band h2 { color: #fff; margin-bottom: 8px; }
+  .cta-band p { margin: 0; max-width: 560px; font-size: 1.1rem; }
+</style>

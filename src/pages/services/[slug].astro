@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import QuoteButton from '../../components/QuoteButton.astro';
+import CallButton from '../../components/CallButton.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import CTABand from '../../components/CTABand.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../config/site';
+import { SERVICES, type Service } from '../../data/services';
+
+export function getStaticPaths() {
+  return SERVICES.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+interface Props { service: Service }
+const { service } = Astro.props;
+const related = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3);
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.title,
+    description: service.summary,
+    url: pageUrl,
+    provider: { '@id': new URL('/#business', Astro.site).href },
+    ...(SITE.region && { areaServed: SITE.region }),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: service.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: new URL('/services/', Astro.site).href },
+      { '@type': 'ListItem', position: 3, name: service.title, item: pageUrl },
+    ],
+  },
+];
+---
+<BaseLayout
+  title={`${service.title}${SITE.region ? ` in ${SITE.region}` : ''}`}
+  description={`${service.summary} Request a free quote from Lampson Lawn Service.`}
+  schema={schema}
+>
+  <PageHero eyebrow={service.season} title={service.title} lead={service.summary}>
+    <QuoteButton size="lg" placement={`service-hero-${service.slug}`} />
+    <CallButton variant="light" size="lg" />
+  </PageHero>
+
+  <nav class="crumbs container" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li><a href="/services/">Services</a></li>
+      <li aria-current="page">{service.title}</li>
+    </ol>
+  </nav>
+
+  <section class="section detail">
+    <div class="container detail__grid">
+      <div class="detail__main">
+        <p class="lead">{service.intro}</p>
+
+        <h2>What’s included</h2>
+        <ul class="check-list">
+          {service.included.map((i) => <li><Icon name="check" />{i}</li>)}
+        </ul>
+
+        <h2>When &amp; how often</h2>
+        <p>{service.when}</p>
+
+        <h2>Why it matters</h2>
+        <div class="benefits">
+          {service.benefits.map((b) => (
+            <div class="benefit">
+              <h3>{b.title}</h3>
+              <p>{b.text}</p>
+            </div>
+          ))}
+        </div>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faqs">
+          {service.faqs.map((f, i) => (
+            <details open={i === 0}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <aside class="detail__aside">
+        <div class="quote-card">
+          <span class="quote-card__icon"><Icon name={service.icon} size={32} /></span>
+          <h2>Get a quote for {service.short.toLowerCase()}</h2>
+          <p>Tell us a little about your property and what you need. We’ll follow up with a quote.</p>
+          <QuoteButton class="quote-card__btn" placement={`service-aside-${service.slug}`} />
+          {SITE.phone && <p class="quote-card__or">or call <a href={`tel:${SITE.phone.replace(/[^\d+]/g, '')}`}>{SITE.phone}</a></p>}
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">More services</p>
+        <h2>Pair it with</h2>
+      </div>
+      <div class="related">
+        {related.map((s) => <ServiceCard service={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 16px 0 0; margin: 0; font-size: 0.92rem; color: var(--ink-soft); }
+  .crumbs li + li::before { content: '/'; margin-right: 6px; color: var(--line); }
+  .crumbs a { color: var(--ink-soft); }
+
+  .detail { padding-top: clamp(32px, 5vw, 56px); }
+  .detail__grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(32px, 5vw, 64px); align-items: start; }
+  .detail__main h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-top: 48px; }
+  .detail__main .lead { margin-bottom: 0; }
+
+  .benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .benefit { background: var(--mist); border-radius: var(--radius); padding: 22px; }
+  .benefit h3 { font-size: 1.1rem; margin-bottom: 6px; }
+  .benefit p { margin: 0; color: var(--ink-soft); font-size: 0.98rem; }
+
+  .faqs { display: grid; gap: 12px; }
+  .faqs details { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+  .faqs summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 18px 52px 18px 20px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--green-950);
+    position: relative;
+  }
+  .faqs summary::-webkit-details-marker { display: none; }
+  .faqs summary::after {
+    content: '+';
+    position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+    font-size: 1.5rem; color: var(--green-600);
+  }
+  .faqs details[open] summary::after { content: '–'; }
+  .faqs details p { padding: 0 20px 18px; margin: 0; color: var(--ink-soft); }
+
+  .detail__aside { position: sticky; top: calc(var(--header-h) + 24px); }
+  .quote-card {
+    padding: 32px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(160deg, var(--green-900), var(--green-950));
+    color: #dcefcf;
+    box-shadow: var(--shadow-lg);
+  }
+  .quote-card h2 { color: #fff; font-size: 1.5rem; }
+  .quote-card__icon { display: inline-grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; background: rgb(149 236 38 / 15%); color: var(--lime-400); margin-bottom: 16px; }
+  .quote-card :global(.quote-card__btn) { width: 100%; }
+  .quote-card__or { margin: 14px 0 0; text-align: center; font-size: 0.95rem; }
+  .quote-card__or a { color: var(--sun-300); font-weight: 600; }
+
+  .related { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+
+  @media (max-width: 960px) {
+    .detail__grid { grid-template-columns: 1fr; }
+    .detail__aside { position: static; }
+    .benefits { grid-template-columns: 1fr; }
+  }
+</style>

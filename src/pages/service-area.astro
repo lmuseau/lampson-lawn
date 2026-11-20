@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteButton from '../components/QuoteButton.astro';
+import CallButton from '../components/CallButton.astro';
+import CTABand from '../components/CTABand.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../config/site';
+
+const where = SITE.region || 'your area';
+---
+<BaseLayout
+  title={`Service Area${SITE.region ? ` – ${SITE.region}` : ''}`}
+  description={`Lampson Lawn Service provides lawn care, landscaping and snow removal${SITE.region ? ` throughout ${SITE.region}` : ''}. See the communities we serve.`}
+>
+  <PageHero
+    eyebrow="Service area"
+    title={`Proudly serving ${where}`}
+    lead="We keep our routes local so we can stay reliable, on time and easy to reach."
+  >
+    <QuoteButton size="lg" placement="area-hero" />
+    <CallButton variant="light" size="lg" />
+  </PageHero>
+
+  <section class="section">
+    <div class="container area">
+      <div>
+        <h2>Communities we serve</h2>
+        {SITE.serviceArea.length > 0 ? (
+          <ul class="towns">
+            {SITE.serviceArea.map((t) => <li><Icon name="pin" size={18} />{t}</li>)}
+          </ul>
+        ) : (
+          <p class="lead">We serve homes and businesses throughout {where}. Send a quick request with your address and we’ll confirm we can reach you.</p>
+        )}
+      </div>
+      <div class="area__card">
+        <h3>Not sure if you’re in range?</h3>
+        <p>Submit a request with your address. If you’re just outside our usual area, we’ll still do our best to help.</p>
+        <QuoteButton label="Check my address" placement="area-card" />
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  .area { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: clamp(32px, 6vw, 72px); align-items: start; }
+  .towns { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .towns li { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-radius: var(--radius); background: var(--mist); font-weight: 500; }
+  .towns svg { color: var(--green-600); flex: none; }
+  .area__card { padding: 32px; border-radius: var(--radius-lg); background: var(--sun-100); border: 1px solid #f6e3a3; }
+  .area__card p { color: var(--ink-soft); }
+  @media (max-width: 860px) { .area { grid-template-columns: 1fr; } }
+</style>

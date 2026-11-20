@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteButton from '../components/QuoteButton.astro';
+---
+<BaseLayout title="Page Not Found">
+  <PageHero eyebrow="404" title="This page went to seed" lead="We couldn’t find the page you were looking for. Try one of these instead.">
+    <a href="/" class="btn btn--light btn--lg">Back to home</a>
+    <a href="/services/" class="btn btn--light btn--lg">View services</a>
+    <QuoteButton size="lg" placement="404" />
+  </PageHero>
+</BaseLayout>

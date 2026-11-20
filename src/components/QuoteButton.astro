@@ -1,0 +1,18 @@
+---
+import { SITE } from '../config/site';
+import Icon from './Icon.astro';
+
+interface Props { size?: 'sm' | 'md' | 'lg'; label?: string; class?: string; placement?: string }
+const { size = 'md', label = 'Request a Free Quote', class: cls, placement = 'unknown' } = Astro.props;
+---
+<a
+  href={SITE.quoteUrl}
+  target="_blank"
+  rel="noopener"
+  class:list={['btn', 'btn--quote', size !== 'md' && `btn--${size}`, cls]}
+  data-quote-cta={placement}
+>
+  {label}
+  <Icon name="arrow" />
+  <span class="visually-hidden">(opens our request form in a new tab)</span>
+</a>

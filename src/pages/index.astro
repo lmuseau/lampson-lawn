@@ -1,0 +1,246 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LogoBadge from '../components/LogoBadge.astro';
+import QuoteButton from '../components/QuoteButton.astro';
+import CallButton from '../components/CallButton.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CTABand from '../components/CTABand.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../config/site';
+import { SERVICES } from '../data/services';
+
+const why = [
+  { icon: 'calendar', title: 'Every season covered', text: 'Mowing in summer, cleanups in spring and fall, snow removal in winter. One team, year-round.' },
+  { icon: 'clipboard', title: 'Easy online quotes', text: 'Request a quote in minutes from any device. No phone tag required.' },
+  { icon: 'check', title: 'Reliable & consistent', text: 'Scheduled visits you can count on and the same attention to detail every time.' },
+  { icon: 'home', title: 'Local & personal', text: 'We take care of our neighbors’ yards like they’re our own.' },
+] as const;
+
+const seasons = [
+  { name: 'Spring', icon: 'sprout', items: ['Spring cleanup', 'First fertilization', 'Mulch & bed refresh'] },
+  { name: 'Summer', icon: 'sun', items: ['Weekly mowing', 'Weed control', 'Shrub trimming'] },
+  { name: 'Fall', icon: 'leaf', items: ['Leaf removal', 'Aeration & overseeding', 'Fall feeding'] },
+  { name: 'Winter', icon: 'snow', items: ['Snow plowing', 'Walkway shoveling', 'Ice management'] },
+] as const;
+---
+<BaseLayout>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Lawn care · Landscaping · Snow removal{SITE.region && ` · ${SITE.region}`}</p>
+        <h1>A greener, cleaner yard, <span class="hl">all year long.</span></h1>
+        <p class="lead">
+          From weekly mowing to fall leaf cleanup to clearing your driveway after a storm,
+          Lampson Lawn Service keeps your property looking its best in every season.
+        </p>
+        <div class="btn-row">
+          <QuoteButton size="lg" placement="home-hero" />
+          <CallButton size="lg" />
+          {!SITE.phone && <a href="/services/" class="btn btn--outline btn--lg">View Services</a>}
+        </div>
+        <ul class="hero__trust">
+          <li><Icon name="check" size={20} /> Free quotes</li>
+          <li><Icon name="check" size={20} /> Quick online requests</li>
+          <li><Icon name="check" size={20} /> Year-round service</li>
+        </ul>
+      </div>
+      <div class="hero__art">
+        <div class="hero__sun" aria-hidden="true"></div>
+        <LogoBadge width={520} eager />
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">What we do</p>
+        <h2>Services for every part of your property</h2>
+        <p>Pick one service or bundle a few. We’ll tailor a plan to your yard and your schedule.</p>
+      </div>
+      <div class="services-grid">
+        {SERVICES.map((s) => <ServiceCard service={s} />)}
+      </div>
+      <div class="center-cta">
+        <QuoteButton placement="home-services" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why us -->
+  <section class="section section--mist">
+    <div class="container why">
+      <div class="section-head">
+        <p class="eyebrow">Why Lampson</p>
+        <h2>Dependable care from people who care about the details</h2>
+        <p>We keep it simple: show up when we say we will, do the job right, and leave your yard looking sharp.</p>
+        <a href="/about/" class="btn btn--outline">About us</a>
+      </div>
+      <ul class="why__grid">
+        {why.map((w) => (
+          <li class="why__item">
+            <span class="why__icon"><Icon name={w.icon} size={26} /></span>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Seasons -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">Year-round</p>
+        <h2>One team, four seasons</h2>
+        <p>Your yard needs different things as the year turns. We’ve got each season handled.</p>
+      </div>
+      <ol class="seasons">
+        {seasons.map((s) => (
+          <li class={`season season--${s.name.toLowerCase()}`}>
+            <span class="season__icon"><Icon name={s.icon} size={28} /></span>
+            <h3>{s.name}</h3>
+            <ul>{s.items.map((i) => <li>{i}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {SITE.testimonials.length > 0 && (
+    <section class="section section--mist">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">Reviews</p>
+          <h2>What our customers say</h2>
+        </div>
+        <div class="reviews">
+          {SITE.testimonials.map((t) => (
+            <figure class="review">
+              <div class="review__stars" aria-label="5 out of 5 stars">
+                {[1, 2, 3, 4, 5].map(() => <Icon name="star" size={18} />)}
+              </div>
+              <blockquote>“{t.quote}”</blockquote>
+              <figcaption>{t.name}{t.location && <span> · {t.location}</span>}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(48px, 7vw, 96px);
+    background:
+      radial-gradient(70% 90% at 80% 40%, var(--sun-100), transparent 70%),
+      linear-gradient(180deg, #fff 0%, var(--mist) 100%);
+  }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: clamp(32px, 5vw, 64px);
+  }
+  .hero h1 .hl {
+    background: linear-gradient(90deg, var(--green-600), var(--green-700));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero .lead { max-width: 560px; margin-bottom: 28px; }
+  .hero__trust {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin: 28px 0 0;
+    padding: 0;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .hero__trust li { display: flex; align-items: center; gap: 8px; }
+  .hero__trust svg { color: var(--green-600); }
+  .hero__art { position: relative; display: grid; place-items: center; }
+  .hero__sun {
+    position: absolute;
+    width: 118%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: repeating-conic-gradient(from 0deg, rgb(253 197 29 / 28%) 0 7deg, transparent 7deg 18deg);
+    mask: radial-gradient(circle, #000 30%, transparent 68%);
+    animation: spin 120s linear infinite;
+  }
+  .hero__art :global(.logo-badge) { position: relative; filter: drop-shadow(0 20px 40px rgb(0 60 0 / 20%)); }
+  @keyframes spin { to { transform: rotate(1turn); } }
+
+  @media (max-width: 860px) {
+    .hero__grid { grid-template-columns: 1fr; }
+    .hero__art { order: -1; max-width: 340px; margin-inline: auto; }
+  }
+
+  /* Services */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 24px;
+  }
+  .center-cta { display: flex; justify-content: center; margin-top: 48px; }
+
+  /* Why */
+  .why { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+  .why .section-head { margin-bottom: 0; position: sticky; top: calc(var(--header-h) + 32px); }
+  .why__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .why__item { background: #fff; border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow); }
+  .why__item p { color: var(--ink-soft); margin: 0; }
+  .why__icon {
+    width: 52px; height: 52px; display: grid; place-items: center;
+    border-radius: 16px; background: var(--green-900); color: var(--lime-400);
+    margin-bottom: 16px;
+  }
+  @media (max-width: 900px) {
+    .why { grid-template-columns: 1fr; }
+    .why .section-head { position: static; }
+  }
+  @media (max-width: 560px) { .why__grid { grid-template-columns: 1fr; } }
+
+  /* Seasons */
+  .seasons {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .season {
+    --tone: var(--green-600);
+    --tint: #e9f8d8;
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    background: var(--tint);
+    border-top: 6px solid var(--tone);
+  }
+  .season--summer { --tone: var(--sun-300); --tint: var(--sun-100); }
+  .season--fall { --tone: var(--orange-500); --tint: #ffe9d1; }
+  .season--winter { --tone: #4b8fbf; --tint: #e5f0f8; }
+  .season__icon { display: inline-flex; color: var(--green-900); margin-bottom: 10px; }
+  .season ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; color: var(--ink-soft); }
+  .season li::before { content: '·'; margin-right: 8px; color: var(--tone); font-weight: 700; }
+  @media (max-width: 900px) { .seasons { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .seasons { grid-template-columns: 1fr; } }
+
+  /* Reviews */
+  .reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+  .review { margin: 0; background: #fff; padding: 28px; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+  .review__stars { display: flex; gap: 2px; color: var(--sun-300); margin-bottom: 12px; }
+  .review__stars :global(svg) { fill: currentColor; }
+  .review blockquote { margin: 0 0 16px; font-size: 1.08rem; }
+  .review figcaption { font-weight: 600; color: var(--green-900); }
+  .review figcaption span { font-weight: 400; color: var(--ink-soft); }
+</style>
