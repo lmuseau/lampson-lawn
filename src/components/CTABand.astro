@@ -2,8 +2,9 @@
 import QuoteButton from './QuoteButton.astro';
 import CallButton from './CallButton.astro';
 
-interface Props { title?: string; text?: string }
+interface Props { title?: string; text?: string; quoteUrl?: string }
 const {
+  quoteUrl,
   title = 'Ready for a greener, cleaner yard?',
   text = 'Tell us what you need and we’ll put together a quote for your property. It only takes a couple of minutes.',
 } = Astro.props;
@@ -15,7 +16,7 @@ const {
       <p>{text}</p>
     </div>
     <div class="btn-row">
-      <QuoteButton size="lg" placement="cta-band" />
+      <QuoteButton size="lg" placement="cta-band" href={quoteUrl} />
       <CallButton variant="light" size="lg" />
     </div>
   </div>

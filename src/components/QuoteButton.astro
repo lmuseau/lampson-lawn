@@ -2,11 +2,11 @@
 import { SITE } from '../config/site';
 import Icon from './Icon.astro';
 
-interface Props { size?: 'sm' | 'md' | 'lg'; label?: string; class?: string; placement?: string }
-const { size = 'md', label = 'Request a Free Quote', class: cls, placement = 'unknown' } = Astro.props;
+interface Props { size?: 'sm' | 'md' | 'lg'; label?: string; class?: string; placement?: string; href?: string }
+const { size = 'md', label = 'Request a Free Quote', class: cls, placement = 'unknown', href = SITE.quoteUrl } = Astro.props;
 ---
 <a
-  href={SITE.quoteUrl}
+  href={href}
   target="_blank"
   rel="noopener"
   class:list={['btn', 'btn--quote', size !== 'md' && `btn--${size}`, cls]}

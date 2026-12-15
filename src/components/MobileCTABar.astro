@@ -1,6 +1,8 @@
 ---
 import { SITE, telHref } from '../config/site';
 import Icon from './Icon.astro';
+
+const { quoteUrl = SITE.quoteUrl } = Astro.props as { quoteUrl?: string };
 ---
 <div class="mobile-cta" role="region" aria-label="Quick actions">
   {SITE.phone && (
@@ -8,7 +10,7 @@ import Icon from './Icon.astro';
       <Icon name="phone" /> Call
     </a>
   )}
-  <a href={SITE.quoteUrl} target="_blank" rel="noopener" class="btn btn--quote mobile-cta__quote" data-quote-cta="mobile-bar">
+  <a href={quoteUrl} target="_blank" rel="noopener" class="btn btn--quote mobile-cta__quote" data-quote-cta="mobile-bar">
     Request a Free Quote <Icon name="arrow" />
   </a>
 </div>

@@ -11,8 +11,10 @@ interface Props {
   description?: string;
   /** Extra JSON-LD objects for this page */
   schema?: Record<string, unknown>[];
+  /** Quote form for the header and mobile bar on this page (defaults to the general one) */
+  quoteUrl?: string;
 }
-const { title, description = SITE.description, schema = [] } = Astro.props;
+const { title, description = SITE.description, schema = [], quoteUrl } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: Lawn Care, Landscaping & Snow Removal`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og-image.jpg', Astro.site);
@@ -77,10 +79,10 @@ const business: Record<string, unknown> = {
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header />
+    <Header quoteUrl={quoteUrl} />
     <main id="main"><slot /></main>
     <Footer />
-    <MobileCTABar />
+    <MobileCTABar quoteUrl={quoteUrl} />
     <script>
       // Quote-button click tracking hook. Wire to GA4/Plausible once analytics is added, e.g.
       // window.plausible?.('Quote Click', { props: { placement } })

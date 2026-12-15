@@ -11,6 +11,9 @@ export const SITE = {
   /** Jobber request form — every "Request a Quote" button uses this. */
   quoteUrl:
     'https://clienthub.getjobber.com/hubs/04dd9f87-8446-4d4d-8854-729e25693929/public/requests/4849593/new',
+  /** Separate Jobber form for snow removal. Used on every quote button on the Snow Removal page. */
+  snowQuoteUrl:
+    'https://clienthub.getjobber.com/hubs/04dd9f87-8446-4d4d-8854-729e25693929/public/requests/5434379/new',
 
   /** Leave '' to hide. Format phone however it should display. */
   phone: '417-207-1577',

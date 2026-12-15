@@ -47,14 +47,18 @@ const schema = [
     ],
   },
 ];
+
+// Snow removal has its own Jobber form; every other service uses the general one.
+const quoteUrl = service.slug === 'snow-removal' ? SITE.snowQuoteUrl : SITE.quoteUrl;
 ---
 <BaseLayout
   title={`${service.title}${SITE.region ? ` in ${SITE.region}` : ''}`}
   description={`${service.summary} Request a free quote from Lampson Lawn Service.`}
   schema={schema}
+  quoteUrl={quoteUrl}
 >
   <PageHero eyebrow={service.season} title={service.title} lead={service.summary} image={service.photo.src}>
-    <QuoteButton size="lg" placement={`service-hero-${service.slug}`} />
+    <QuoteButton size="lg" placement={`service-hero-${service.slug}`} href={quoteUrl} />
     <CallButton variant="light" size="lg" />
   </PageHero>
 
@@ -105,7 +109,7 @@ const schema = [
           <span class="quote-card__icon"><Icon name={service.icon} size={32} /></span>
           <h2>Get a quote for {service.short.toLowerCase()}</h2>
           <p>Tell us a little about your property and what you need. We’ll follow up with a quote.</p>
-          <QuoteButton class="quote-card__btn" placement={`service-aside-${service.slug}`} />
+          <QuoteButton class="quote-card__btn" placement={`service-aside-${service.slug}`} href={quoteUrl} />
           {SITE.phone && <p class="quote-card__or">or call <a href={`tel:${SITE.phone.replace(/[^\d+]/g, '')}`}>{SITE.phone}</a></p>}
         </div>
       </aside>
@@ -124,7 +128,7 @@ const schema = [
     </div>
   </section>
 
-  <CTABand />
+  <CTABand quoteUrl={quoteUrl} />
 </BaseLayout>
 
 <style>
