@@ -14,8 +14,8 @@ export const SITE = {
 
   /** Leave '' to hide. Format phone however it should display. */
   phone: '417-207-1577',
-  /** TODO: add if he wants email shown. */
-  email: '',
+  /** Leave '' to hide. */
+  email: 'LampsonLawn@outlook.com',
 
   /** Primary city/region. Used in copy + SEO. */
   region: 'Springfield, MO',
