@@ -6,6 +6,7 @@ import CallButton from '../components/CallButton.astro';
 import CTABand from '../components/CTABand.astro';
 import Icon from '../components/Icon.astro';
 import { SITE } from '../config/site';
+import heroPhoto from '../assets/work/mowing-street-view-truck.jpg';
 
 const where = SITE.region || 'your area';
 ---
@@ -17,6 +18,7 @@ const where = SITE.region || 'your area';
     eyebrow="Service area"
     title={`Proudly serving ${where}`}
     lead="We keep our routes local so we can stay reliable, on time and easy to reach."
+    image={heroPhoto}
   >
     <QuoteButton size="lg" placement="area-hero" />
     <CallButton variant="light" size="lg" />

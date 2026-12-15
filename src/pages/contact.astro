@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import QuoteButton from '../components/QuoteButton.astro';
 import Icon from '../components/Icon.astro';
 import { SITE, telHref } from '../config/site';
+import heroPhoto from '../assets/work/mowing-side-yard-fence.jpg';
 
 const steps = [
   { title: 'Send a request', text: 'Fill out our short online form with your address and the services you’re interested in.' },
@@ -16,6 +17,7 @@ const steps = [
     eyebrow="Contact"
     title="Let’s get your yard taken care of"
     lead="The fastest way to get started is our online request form. It takes about two minutes."
+    image={heroPhoto}
   >
     <QuoteButton size="lg" placement="contact-hero" />
   </PageHero>
@@ -46,7 +48,7 @@ const steps = [
           {SITE.email && <li><Icon name="mail" /><div><strong>Email</strong><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div></li>}
           {SITE.region && <li><Icon name="pin" /><div><strong>Service area</strong><a href="/service-area/">{SITE.region}</a></div></li>}
           {SITE.hours.length > 0 && (
-            <li><Icon name="clock" /><div><strong>Hours</strong>{SITE.hours.map((h) => <span>{h.days}: {h.time}</span>)}</div></li>
+            <li><Icon name="clock" /><div><strong>Hours</strong>{SITE.hours.map((h) => <span>{h.days ? `${h.days}: ` : ""}{h.time}</span>)}</div></li>
           )}
           <li><Icon name="clipboard" /><div><strong>Online requests</strong><a href={SITE.quoteUrl} target="_blank" rel="noopener" data-quote-cta="contact-card">Open the request form</a><span>Available 24/7</span></div></li>
         </ul>

@@ -6,6 +6,7 @@ import QuoteButton from '../../components/QuoteButton.astro';
 import CallButton from '../../components/CallButton.astro';
 import CTABand from '../../components/CTABand.astro';
 import { SERVICES } from '../../data/services';
+import heroPhoto from '../../assets/work/mowing-large-lot.jpg';
 ---
 <BaseLayout
   title="Lawn Care & Property Services"
@@ -15,6 +16,8 @@ import { SERVICES } from '../../data/services';
     eyebrow="Our services"
     title="Everything your yard needs, all in one place"
     lead="Six core services that cover your property from the first spring cleanup to the last snowfall. Bundle what you need and we’ll build a plan around it."
+    image={heroPhoto}
+    imagePosition="center 75%"
   >
     <QuoteButton size="lg" placement="services-hero" />
     <CallButton variant="light" size="lg" />

@@ -12,28 +12,63 @@ export const SITE = {
   quoteUrl:
     'https://clienthub.getjobber.com/hubs/04dd9f87-8446-4d4d-8854-729e25693929/public/requests/4849593/new',
 
-  /** TODO: fill in. Leave '' to hide. Format phone however it should display. */
-  phone: '',
+  /** Leave '' to hide. Format phone however it should display. */
+  phone: '417-207-1577',
+  /** TODO: add if he wants email shown. */
   email: '',
 
-  /** TODO: primary city/region, e.g. 'Springfield, IL'. Used in copy + SEO. */
-  region: '',
+  /** Primary city/region. Used in copy + SEO. */
+  region: 'Springfield, MO',
 
-  /** TODO: towns/neighborhoods served. Shown on /service-area and in schema. */
-  serviceArea: [] as string[],
+  /** Towns served. Shown on /service-area and in schema. */
+  serviceArea: ['Springfield', 'Nixa', 'Willard', 'Ozark', 'Republic', 'Strafford'],
 
-  /** TODO: e.g. [{ days: 'Mon – Fri', time: '7am – 6pm' }] */
-  hours: [] as { days: string; time: string }[],
+  /** TODO: confirm which days. `days` can be '' to show the time alone. */
+  hours: [{ days: '', time: '8am – 5pm' }] as { days: string; time: string }[],
 
   social: {
-    facebook: '',
+    facebook: 'https://www.facebook.com/LampsonLawn',
     instagram: '',
     /** Google Business Profile / reviews link */
     google: '',
   },
 
-  /** TODO: real customer reviews only. Section hides while empty. */
-  testimonials: [] as { quote: string; name: string; location?: string }[],
+  /** Google rating shown above the reviews. Update now and then; set to null to hide. */
+  googleRating: { score: 4.8, count: 58 } as { score: number; count: number } | null,
+
+  /** Real Google reviews (Dec 2026), lightly trimmed. Section hides while empty. */
+  testimonials: [
+    {
+      quote:
+        'Highly recommend Jake and his team! He truly cares about his clients and you can see it in his work as well! Communication is impeccable.',
+      name: 'Abbey C.',
+    },
+    {
+      quote:
+        'Jake came out and took care of poison ivy that I’ve paid 4 other people to get rid of!!! It hasn’t come back since he sprayed, and he responded in a timely manner.',
+      name: 'Marissa L.',
+    },
+    {
+      quote:
+        'Lampson has been mowing my lawn all summer. Great work, communication and follow up. They work around my two small dogs with no issues when mowing in the fenced area.',
+      name: 'Donald B.',
+    },
+    {
+      quote:
+        'He gave me a fair bid, showed up earlier than planned, and knocked it out quickly.',
+      name: 'Jesse J.',
+    },
+    {
+      quote:
+        'I couldn’t be happier with the snow plowing service we had!!! Lampson Lawn Service was precise and diligent to ensure the safety of our staff and clients.',
+      name: 'R+R Therapeutics Center',
+    },
+    {
+      quote:
+        'Really happy with how the yard turned out! They did a thorough job and left everything looking clean and well cared for. Friendly, easy to work with, and great attention to detail.',
+      name: 'Anthony R.',
+    },
+  ] as { quote: string; name: string; location?: string }[],
 };
 
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`;

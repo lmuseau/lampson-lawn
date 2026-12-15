@@ -1,0 +1,94 @@
+---
+/** "Recent work" photo grid of real Lampson jobs. */
+import { Image } from 'astro:assets';
+import { SITE } from '../config/site';
+import Icon from './Icon.astro';
+
+import stripes from '../assets/work/mowing-front-yard-stripes.jpg';
+import beds from '../assets/work/landscaping-mulch-bed-brick.jpg';
+import backyard from '../assets/work/mowing-backyard-red-shed.jpg';
+import plowNight from '../assets/work/snow-plow-night-lot.jpg';
+import hydrangea from '../assets/work/landscaping-mulch-bed-hydrangea.jpg';
+import shrubs from '../assets/work/shrub-trimming.jpg';
+import edged from '../assets/work/mowing-edged-front-lawn.jpg';
+import equipment from '../assets/work/equipment-mowers.jpg';
+
+const photos = [
+  { src: stripes, alt: 'Front lawn mowed in clean stripes beside a new two-story home', tag: 'Mowing', wide: true },
+  { src: edged, alt: 'Neatly edged front lawn curving along a driveway', tag: 'Edging', tall: true },
+  { src: beds, alt: 'Fresh black mulch bed with shrubs along a white brick home', tag: 'Landscaping' },
+  { src: plowNight, alt: 'Lampson plow truck clearing a commercial parking lot at night', tag: 'Snow removal' },
+  { src: backyard, alt: 'Striped backyard lawn with a red shed and wood privacy fence', tag: 'Mowing' },
+  { src: shrubs, alt: 'Rounded, freshly trimmed shrubs along a brick house', tag: 'Shrub care' },
+  { src: hydrangea, alt: 'Curved mulch bed with hydrangeas and evergreens next to a striped lawn', tag: 'Landscaping', wide: true },
+  { src: equipment, alt: 'Two commercial SCAG mowers ready for the day', tag: 'Our equipment', wide: true },
+];
+---
+<section class="section section--mist" id="work" aria-labelledby="work-title">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow">Recent work</p>
+      <h2 id="work-title">Real yards, real results</h2>
+      <p>A few of the properties we take care of around {SITE.region || 'town'}.</p>
+    </div>
+    <ul class="gallery">
+      {photos.map((p) => (
+        <li class:list={['gallery__item', p.wide && 'gallery__item--wide', p.tall && 'gallery__item--tall']}>
+          <Image src={p.src} alt={p.alt} widths={[400, 700, 1000]} sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 400px" />
+          <span class="gallery__tag">{p.tag}</span>
+        </li>
+      ))}
+    </ul>
+    {SITE.social.facebook && (
+      <div class="gallery__more">
+        <a class="btn btn--outline" href={SITE.social.facebook} target="_blank" rel="noopener">
+          See more on Facebook <Icon name="external" size={18} />
+        </a>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .gallery {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 220px;
+    grid-auto-flow: dense;
+    gap: 14px;
+  }
+  .gallery__item {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--line);
+  }
+  .gallery__item--wide { grid-column: span 2; }
+  .gallery__item--tall { grid-row: span 2; }
+  .gallery__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .gallery__item:hover img { transform: scale(1.05); }
+  .gallery__tag {
+    position: absolute;
+    left: 12px; bottom: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgb(0 40 0 / 78%);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.85rem;
+    backdrop-filter: blur(4px);
+  }
+  .gallery__more { display: flex; justify-content: center; margin-top: 36px; }
+  @media (max-width: 1000px) {
+    .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; }
+  }
+  @media (max-width: 560px) {
+    .gallery { grid-template-columns: 1fr; grid-auto-rows: 240px; }
+    .gallery__item--wide { grid-column: auto; }
+    .gallery__item--tall { grid-row: span 2; }
+  }
+</style>

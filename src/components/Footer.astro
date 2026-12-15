@@ -43,7 +43,7 @@ const socials = [
         {SITE.phone && <li><Icon name="phone" size={18} /><a href={telHref(SITE.phone)}>{SITE.phone}</a></li>}
         {SITE.email && <li><Icon name="mail" size={18} /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
         {SITE.region && <li><Icon name="pin" size={18} /><span>{SITE.region}</span></li>}
-        {SITE.hours.map((h) => <li><Icon name="clock" size={18} /><span>{h.days}: {h.time}</span></li>)}
+        {SITE.hours.map((h) => <li><Icon name="clock" size={18} /><span>{h.days ? `${h.days}: ` : ""}{h.time}</span></li>)}
         <li><Icon name="clipboard" size={18} /><a href={SITE.quoteUrl} target="_blank" rel="noopener" data-quote-cta="footer-link">Online quote request</a></li>
       </ul>
       {socials.length > 0 && (

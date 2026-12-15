@@ -15,15 +15,17 @@ npm run build    # outputs static site to dist/
 | Phone, email, region, towns served, hours, social links, reviews, **Jobber quote URL** | `src/config/site.ts` |
 | Service names, descriptions, what's included, FAQs | `src/data/services.ts` |
 | Colors and fonts | `src/styles/global.css` (`:root` tokens) |
+| Job photos | Put originals in `brand/original-photos/`, add them to `scripts/prepare-photos.mjs` (with blur boxes for any house numbers), run `node scripts/prepare-photos.mjs` |
 | Logo | `src/assets/logo/badge.png` (originals in `brand/original-logos/`); favicons: `npm run icons` |
 
 Empty fields in `site.ts` are hidden automatically (e.g. no phone → no Call buttons).
 
 ## Before launch checklist
-- [ ] Fill in `src/config/site.ts` (phone, email, region, serviceArea, hours, socials, real reviews)
-- [ ] Replace the placeholder About story in `src/pages/about.astro`
+- [x] Phone, region, towns served, hours, Facebook, Google reviews (`src/config/site.ts`)
+- [x] Real job photos (`src/assets/work/`, house numbers blurred)
+- [ ] Confirm which days the 8am – 5pm hours apply to (`hours` in `site.ts`)
+- [ ] Replace the placeholder About story in `src/pages/about.astro` (waiting on Jake)
 - [ ] Set the real domain in `astro.config.mjs` (`site`) and `public/robots.txt`
-- [ ] Optional: add real job photos
 - [ ] Optional: analytics (Plausible or GA4). Quote clicks are already tagged with `data-quote-cta`
 
 ## Deploy (Cloudflare Pages)

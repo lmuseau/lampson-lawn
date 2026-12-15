@@ -53,7 +53,7 @@ const schema = [
   description={`${service.summary} Request a free quote from Lampson Lawn Service.`}
   schema={schema}
 >
-  <PageHero eyebrow={service.season} title={service.title} lead={service.summary}>
+  <PageHero eyebrow={service.season} title={service.title} lead={service.summary} image={service.photo.src}>
     <QuoteButton size="lg" placement={`service-hero-${service.slug}`} />
     <CallButton variant="light" size="lg" />
   </PageHero>

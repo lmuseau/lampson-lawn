@@ -1,4 +1,11 @@
+import type { ImageMetadata } from 'astro';
 import type { IconName } from '../components/icons';
+import mowingPhoto from '../assets/work/mowing-backyard-patio.jpg';
+import fertPhoto from '../assets/work/mowing-large-lot.jpg';
+import aerationPhoto from '../assets/work/mowing-backyard-shed-trees.jpg';
+import cleanupPhoto from '../assets/work/cleanup-trailer-load.jpg';
+import landscapePhoto from '../assets/work/landscaping-new-beds.jpg';
+import snowPhoto from '../assets/work/snow-plow-truck.jpg';
 
 export interface Service {
   slug: string;
@@ -12,9 +19,10 @@ export interface Service {
   when: string;
   benefits: { title: string; text: string }[];
   faqs: { q: string; a: string }[];
+  photo: { src: ImageMetadata; alt: string };
 }
 
-export const SERVICES: Service[] = [
+const DATA: Omit<Service, 'photo'>[] = [
   {
     slug: 'lawn-mowing',
     title: 'Lawn Mowing & Maintenance',
@@ -190,5 +198,17 @@ export const SERVICES: Service[] = [
     ],
   },
 ];
+
+/** Real job photos for each service. */
+const PHOTOS: Record<string, Service['photo']> = {
+  'lawn-mowing': { src: mowingPhoto, alt: 'Freshly striped backyard lawn behind a gray house with a covered patio' },
+  fertilization: { src: fertPhoto, alt: 'Large, thick green lawn freshly mowed in stripes beside a tree line' },
+  aeration: { src: aerationPhoto, alt: 'Full, healthy backyard lawn under mature shade trees' },
+  cleanups: { src: cleanupPhoto, alt: 'Lampson truck and trailer loaded with branches and bagged debris after a cleanup' },
+  landscaping: { src: landscapePhoto, alt: 'New landscape beds with fresh black mulch and shrubs along a brick and stone home' },
+  'snow-removal': { src: snowPhoto, alt: 'Lampson pickup with a snow plow on a cleared neighborhood street' },
+};
+
+export const SERVICES: Service[] = DATA.map((s) => ({ ...s, photo: PHOTOS[s.slug] }));
 
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
