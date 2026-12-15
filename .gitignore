@@ -5,3 +5,4 @@ dist/
 
 # Unblurred originals stay local; site uses src/assets/work
 brand/original-photos/
+.wrangler/
