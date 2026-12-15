@@ -21,9 +21,8 @@ npm run build    # outputs static site to dist/
 Empty fields in `site.ts` are hidden automatically (e.g. no phone → no Call buttons).
 
 ## Before launch checklist
-- [x] Phone, region, towns served, hours, Facebook, Google reviews (`src/config/site.ts`)
+- [x] Phone, region, towns served, hours (Mon–Fri 8–5), Facebook, Google reviews (`src/config/site.ts`)
 - [x] Real job photos (`src/assets/work/`, house numbers blurred)
-- [ ] Confirm which days the 8am – 5pm hours apply to (`hours` in `site.ts`)
 - [ ] Replace the placeholder About story in `src/pages/about.astro` (waiting on Jake)
 - [ ] Set the real domain in `astro.config.mjs` (`site`) and `public/robots.txt`
 - [ ] Optional: analytics (Plausible or GA4). Quote clicks are already tagged with `data-quote-cta`

@@ -21,10 +21,12 @@ export const SITE = {
   region: 'Springfield, MO',
 
   /** Towns served. Shown on /service-area and in schema. */
-  serviceArea: ['Springfield', 'Nixa', 'Willard', 'Ozark', 'Republic', 'Strafford'],
+  serviceArea: ['Springfield', 'Nixa', 'Willard', 'Ozark', 'Republic', 'Battlefield'],
 
-  /** TODO: confirm which days. `days` can be '' to show the time alone. */
-  hours: [{ days: '', time: '8am – 5pm' }] as { days: string; time: string }[],
+  /** Shown in the footer and on /contact. `days` can be '' to show the time alone. */
+  hours: [{ days: 'Monday – Friday', time: '8am – 5pm' }] as { days: string; time: string }[],
+  /** Same hours for search engines (schema.org format). Keep in step with `hours`. */
+  openingHours: ['Mo-Fr 08:00-17:00'],
 
   social: {
     facebook: 'https://www.facebook.com/LampsonLawn',

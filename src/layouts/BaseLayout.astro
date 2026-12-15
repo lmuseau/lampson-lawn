@@ -27,6 +27,7 @@ const business: Record<string, unknown> = {
   image: ogImage.href,
   description: SITE.description,
   ...(SITE.phone && { telephone: SITE.phone }),
+  ...(SITE.openingHours.length > 0 && { openingHours: SITE.openingHours }),
   ...(SITE.email && { email: SITE.email }),
   ...(SITE.serviceArea.length
     ? { areaServed: SITE.serviceArea.map((name) => ({ '@type': 'Place', name })) }
