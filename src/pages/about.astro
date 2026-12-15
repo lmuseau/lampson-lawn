@@ -32,17 +32,26 @@ const values = [
     <div class="container story">
       <div>
         <p class="eyebrow">Our story</p>
-        <h2>Neighbors taking care of neighbors</h2>
-        <!-- TODO: replace with the owner's real story (how it started, years in business, what makes them different). -->
+        <h2>Built on hard work. Driven by purpose. Committed to quality.</h2>
         <p class="lead">
-          We’re a local, hands-on lawn care company. When you call Lampson, you’re working with people who care about how your
-          property looks, because it’s our name on the work.
+          Lampson Lawn Service was founded on a simple idea: provide dependable, professional lawn care while building
+          something meaningful through hard work, integrity and a commitment to serving others.
         </p>
         <p>
-          What started as mowing a few yards has grown into full-service, year-round property care: mowing, fertilization,
-          aeration, cleanups, landscaping and snow removal. Our goal hasn’t changed. We want to be the one call you make for
-          anything outside your home.
+          What began as an entrepreneurial pursuit grew into a full-time business serving homeowners throughout Springfield
+          and Southwest Missouri. The goal was never simply to mow grass. It was to build a company people could trust: one
+          that takes pride in its work, stands behind its services and treats every property with the attention it deserves.
         </p>
+        <p>
+          As a locally owned and operated business, we’re built on personal accountability. When you hire Lampson, you’re
+          working directly with someone who takes pride in the finished product and knows that reliability, communication and
+          consistency matter as much as the work itself.
+        </p>
+        <p>
+          Thank you for supporting a local business. We’re grateful for every customer who’s been part of this journey, and we
+          look forward to serving Southwest Missouri for years to come.
+        </p>
+        <p class="story__sign">— Lampson Lawn Service</p>
       </div>
       <figure class="story__art">
         <Image src={storyPhoto} alt="Two commercial SCAG mowers parked on a lawn" widths={[400, 700, 1000]} sizes="(max-width: 860px) 92vw, 440px" />
@@ -74,6 +83,7 @@ const values = [
 
 <style>
   .story { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .story__sign { font-family: var(--font-display); font-weight: 600; color: var(--green-900); margin-top: 8px; }
   .story__art { position: relative; margin: 0; }
   .story__art img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
   .story__art :global(.story__badge) { position: absolute; right: -20px; bottom: -30px; filter: drop-shadow(0 12px 20px rgb(0 40 0 / 30%)); }

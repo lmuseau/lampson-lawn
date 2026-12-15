@@ -23,7 +23,7 @@ Empty fields in `site.ts` are hidden automatically (e.g. no phone → no Call bu
 ## Before launch checklist
 - [x] Phone, region, towns served, hours (Mon–Fri 8–5), Facebook, Google reviews (`src/config/site.ts`)
 - [x] Real job photos (`src/assets/work/`, house numbers blurred)
-- [ ] Replace the placeholder About story in `src/pages/about.astro` (waiting on Jake)
+- [x] About story (from Jake, trimmed)
 - [ ] Set the real domain in `astro.config.mjs` (`site`) and `public/robots.txt`
 - [ ] Optional: analytics (Plausible or GA4). Quote clicks are already tagged with `data-quote-cta`
 
