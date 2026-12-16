@@ -53,7 +53,7 @@ const quoteUrl = service.slug === 'snow-removal' ? SITE.snowQuoteUrl : SITE.quot
 ---
 <BaseLayout
   title={`${service.title}${SITE.region ? ` in ${SITE.region}` : ''}`}
-  description={`${service.summary} Request a free quote from Lampson Lawn Service.`}
+  description={`${service.summary} Serving ${SITE.region || 'your area'} and nearby towns. Free quotes.`}
   schema={schema}
   quoteUrl={quoteUrl}
 >

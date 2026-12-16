@@ -15,7 +15,7 @@ interface Props {
   quoteUrl?: string;
 }
 const { title, description = SITE.description, schema = [], quoteUrl } = Astro.props;
-const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: Lawn Care, Landscaping & Snow Removal`;
+const fullTitle = title ? `${title} | ${SITE.name}` : `Lawn Care & Snow Removal in ${SITE.region || 'Your Area'} | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og-image.jpg', Astro.site);
 
@@ -29,6 +29,15 @@ const business: Record<string, unknown> = {
   image: ogImage.href,
   description: SITE.description,
   ...(SITE.phone && { telephone: SITE.phone }),
+  // City/state only — the street address stays private (service-area business).
+  ...(SITE.region && {
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: SITE.region.split(',')[0].trim(),
+      addressRegion: SITE.region.split(',')[1]?.trim(),
+      addressCountry: 'US',
+    },
+  }),
   ...(SITE.openingHours.length > 0 && { openingHours: SITE.openingHours }),
   ...(SITE.email && { email: SITE.email }),
   ...(SITE.serviceArea.length

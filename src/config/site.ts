@@ -6,7 +6,7 @@ export const SITE = {
   name: 'Lampson Lawn Service',
   shortName: 'Lampson',
   description:
-    'Lampson Lawn Service offers lawn mowing, fertilization, aeration, seasonal cleanups, landscaping and snow removal. Request a free quote online.',
+    'Lawn mowing, fertilization, aeration, cleanups, landscaping and snow removal in Springfield, Nixa, Ozark and nearby towns. Request a free quote online.',
 
   /** Jobber request form — every "Request a Quote" button uses this. */
   quoteUrl:
