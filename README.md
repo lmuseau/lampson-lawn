@@ -24,7 +24,7 @@ Empty fields in `site.ts` are hidden automatically (e.g. no phone → no Call bu
 - [x] Phone, region, towns served, hours (Mon–Fri 8–5), Facebook, Google reviews (`src/config/site.ts`)
 - [x] Real job photos (`src/assets/work/`, house numbers blurred)
 - [x] About story (from Jake, trimmed)
-- [ ] Set the real domain in `astro.config.mjs` (`site`) and `public/robots.txt`
+- [x] Domain: lampsonlawn.com (`astro.config.mjs`, `public/robots.txt`)
 - [ ] Optional: analytics (Plausible or GA4). Quote clicks are already tagged with `data-quote-cta`
 
 ## Deploy (Cloudflare Pages)

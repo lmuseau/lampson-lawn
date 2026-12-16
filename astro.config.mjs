@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 
 // TODO: set to the real domain before launch (also update public/robots.txt).
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://lampsonlawn.com',
   trailingSlash: 'ignore',
   integrations: [sitemap()],
 });
